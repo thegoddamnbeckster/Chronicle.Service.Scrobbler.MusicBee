@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>12</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>mb_ChronicleScrobbler</AssemblyName>
+    <RootNamespace>MusicBeePlugin</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>Chronicle scrobbler for MusicBee</Product>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The core library is compiled into the plugin so that mb_ChronicleScrobbler.dll is the only file to install. -->
+    <Compile Include="..\Chronicle.MusicBee.Core\**\*.cs" Exclude="..\Chronicle.MusicBee.Core\obj\**;..\Chronicle.MusicBee.Core\bin\**" LinkBase="Core" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Security" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+</Project>
